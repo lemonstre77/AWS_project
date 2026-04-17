@@ -1,0 +1,763 @@
+/* ── Reset & Base ── */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Mode Clair (Tes variables d'origine) */
+    --bg: #eceef2;
+    --fg: #1e2433;
+    --fg-50: rgba(30, 36, 51, 0.5);
+    --fg-30: rgba(30, 36, 51, 0.3);
+    --fg-15: rgba(30, 36, 51, 0.15);
+    --fg-08: rgba(30, 36, 51, 0.08);
+    --fg-04: rgba(30, 36, 51, 0.04);
+    --note-yellow: #fceea0;
+    --note-blue: #c1dff7;
+    --note-pink: #f5c2d0;
+    --note-green: #b8e6c4;
+    --card: #ffffff;
+    --muted: #8b92a5;
+    --dot: #c4c8d3;
+    --destructive: #e05252;
+    --overlay-bg: rgba(30, 36, 51, 0.22);
+}
+
+
+/* ── Variables Mode Sombre ── */
+
+body.dark-mode {
+    --bg: #12141c;
+    --fg: #e2e4e9;
+    --fg-50: rgba(226, 228, 233, 0.5);
+    --fg-30: rgba(226, 228, 233, 0.3);
+    --fg-15: rgba(226, 228, 233, 0.15);
+    --fg-08: rgba(226, 228, 233, 0.08);
+    --fg-04: rgba(226, 228, 233, 0.04);
+    --card: #1e212a;
+    --muted: #a0a7ba;
+    --dot: #2d323f;
+    --overlay-bg: rgba(0, 0, 0, 0.6);
+    /* Couleurs adaptées au sombre */
+    --note-yellow: #d4c57d;
+    --note-blue: #8fb6d9;
+    --note-pink: #c993a1;
+    --note-green: #89b896;
+}
+
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--fg);
+    height: 100vh;
+    width: 100vw;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+
+/* ── Canvas ── */
+
+#canvas {
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(circle, var(--dot) 1px, transparent 1px);
+    background-size: 24px 24px;
+    cursor: crosshair;
+}
+
+
+/* ── Brand ── */
+
+.brand {
+    position: fixed;
+    top: 20px;
+    left: 24px;
+    z-index: 50;
+    user-select: none;
+    pointer-events: none;
+}
+
+.brand h1 {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    color: var(--fg-50);
+}
+
+.brand p {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-top: 2px;
+    opacity: .6;
+}
+
+
+/* ── Hint ── */
+
+.hint {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 50;
+    pointer-events: none;
+    user-select: none;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    opacity: .5;
+}
+
+
+/* ── Sticky Note ── */
+
+@keyframes float {
+    0% {
+        transform: translate(0, 0) rotate(var(--base-rot));
+    }
+    50% {
+        transform: translate(2px, -8px) rotate(calc(var(--base-rot) + 2deg));
+    }
+    100% {
+        transform: translate(0, 0) rotate(var(--base-rot));
+    }
+}
+
+.note {
+    position: absolute;
+    width: 208px;
+    padding: 16px;
+    border-radius: 3px;
+    user-select: none;
+    z-index: 10;
+    transition: box-shadow 0.25s ease, transform 0.25s ease, background 0.3s ease;
+    box-shadow: 0 2px 8px -2px var(--fg-15), 0 4px 16px -4px var(--fg-08);
+    animation: float 4s ease-in-out infinite;
+}
+
+.note::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 22px;
+    height: 22px;
+    pointer-events: none;
+    background: linear-gradient(225deg, transparent 50%, var(--fg-04) 50%, var(--fg-08));
+    border-radius: 0 0 0 4px;
+}
+
+.note.dragging {
+    z-index: 999 !important;
+    animation-play-state: paused;
+    box-shadow: 0 12px 32px -4px var(--fg-30), 0 20px 48px -8px var(--fg-15);
+    transition: box-shadow 0.15s, transform 0.08s;
+}
+
+body.note-drag-active .note:not(.dragging) {
+    animation-play-state: paused;
+}
+
+.note.owned:hover:not(.dragging) {
+    outline: 2px dashed var(--fg-15);
+    outline-offset: 2px;
+}
+
+.note.owned {
+    cursor: grab;
+}
+
+.note.owned.dragging {
+    cursor: grabbing;
+}
+
+.note-text {
+    font-family: 'Caveat', cursive;
+    font-size: 18px;
+    line-height: 1.35;
+    color: #1e2433;
+    /* On garde le texte sombre pour le contraste sur les couleurs claires */
+    opacity: .88;
+    min-height: 48px;
+    margin-bottom: 14px;
+    word-break: break-word;
+}
+
+.note-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    color: rgba(30, 36, 51, 0.3);
+}
+
+
+/* ── Delete button ── */
+
+.note-delete {
+    display: none;
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: none;
+    background: var(--destructive);
+    color: #fff;
+    font-size: 13px;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 20;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .18);
+    transition: transform .15s;
+}
+
+.note-delete:hover {
+    transform: scale(1.15);
+}
+
+.note.owned:hover .note-delete {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.note.dragging .note-delete {
+    display: none !important;
+}
+
+
+/* ── Modal ── */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: var(--overlay-bg);
+    backdrop-filter: blur(2px);
+    animation: fadeIn .2s ease;
+}
+
+.modal {
+    position: absolute;
+    z-index: 210;
+    width: 280px;
+    padding: 20px;
+    border-radius: 10px;
+    background: var(--card);
+    box-shadow: 0 12px 32px -4px var(--fg-30), 0 20px 48px -8px var(--fg-15);
+    animation: popIn .2s cubic-bezier(.34, 1.56, .64, 1);
+    color: var(--fg);
+}
+
+.modal h3 {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .5px;
+    margin-bottom: 12px;
+}
+
+.modal textarea {
+    width: 100%;
+    height: 100px;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid var(--dot);
+    background: var(--bg);
+    resize: none;
+    font-family: 'Caveat', cursive;
+    font-size: 18px;
+    color: var(--fg);
+    outline: none;
+    transition: border .15s;
+}
+
+.modal textarea::placeholder {
+    color: var(--muted);
+}
+
+.modal textarea:focus {
+    border-color: var(--fg-30);
+}
+
+.color-picker {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.color-dot {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+}
+
+.color-dot:hover {
+    transform: scale(1.1);
+}
+
+.color-dot.selected {
+    transform: scale(1.15);
+    box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--fg-30);
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.btn-cancel {
+    padding: 6px 12px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    border-radius: 6px;
+}
+
+.btn-cancel:hover {
+    color: var(--fg);
+}
+
+.btn-pin {
+    padding: 6px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--fg);
+    color: var(--card);
+    transition: opacity .15s;
+}
+
+.btn-pin:hover {
+    opacity: .85;
+}
+
+.btn-pin:disabled {
+    opacity: .3;
+    cursor: not-allowed;
+}
+
+
+/* ── Menu Hamburger & Dropdown ── */
+
+.menu-container {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.mode-toggle-standalone {
+    background: var(--card);
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px var(--fg-08);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+}
+
+.mode-toggle-standalone:hover {
+    background: var(--fg-04);
+    transform: scale(1.05);
+}
+
+
+/* Icônes Soleil et Lune */
+
+.mode-toggle-standalone svg {
+    width: 20px;
+    height: 20px;
+    position: absolute;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+    stroke: var(--muted);
+}
+
+
+/* État initial (Mode Clair) */
+
+.moon-icon {
+    opacity: 0;
+    transform: translateY(20px) rotate(-90deg);
+}
+
+.sun-icon {
+    opacity: 1;
+    transform: translateY(0) rotate(0);
+    stroke: #f59e0b;
+}
+
+
+/* État Mode Sombre */
+
+body.dark-mode .sun-icon {
+    opacity: 0;
+    transform: translateY(-20px) rotate(90deg);
+}
+
+body.dark-mode .moon-icon {
+    opacity: 1;
+    transform: translateY(0) rotate(0);
+    stroke: #a78bfa;
+}
+
+.menu-trigger {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    border: none;
+    background: var(--card);
+    box-shadow: 0 2px 8px var(--fg-08);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    transition: background 0.2s;
+}
+
+.menu-trigger:hover {
+    background: var(--fg-04);
+}
+
+.menu-trigger span {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: var(--muted);
+    border-radius: 2px;
+}
+
+.menu-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 180px;
+    background: var(--card);
+    border-radius: 8px;
+    box-shadow: 0 10px 25px -5px var(--fg-15);
+    padding: 6px;
+    display: none;
+    animation: popIn 0.2s ease;
+}
+
+.menu-dropdown.active {
+    display: block;
+}
+
+.menu-item {
+    width: 100%;
+    padding: 10px 12px;
+    border: none;
+    background: none;
+    border-radius: 6px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--fg);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.15s;
+}
+
+.menu-item:hover {
+    background: var(--fg-04);
+}
+
+.menu-item.logout {
+    color: var(--destructive);
+}
+
+.menu-header {
+    padding: 10px 12px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.menu-header strong {
+    color: var(--fg);
+    display: block;
+    font-size: 14px;
+}
+
+.menu-divider {
+    height: 1px;
+    background: var(--fg-08);
+    margin: 4px 8px;
+}
+
+
+/* ── Side Submenu (Paramètres) ── */
+
+.menu-item-container {
+    position: relative;
+}
+
+.side-submenu {
+    position: absolute;
+    right: 105%;
+    top: 0;
+    width: 170px;
+    background: var(--card);
+    border-radius: 10px;
+    box-shadow: 0 4px 20px var(--fg-15);
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(10px);
+    transition: all 0.2s ease;
+}
+
+.menu-item-container:hover .side-submenu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+.submenu-item {
+    padding: 10px 12px;
+    font-size: 13px;
+    color: var(--fg);
+    text-decoration: none;
+    cursor: pointer;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.2s;
+}
+
+.submenu-item:hover {
+    background: var(--fg-04);
+}
+
+
+/* ── Animations ── */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0
+    }
+    to {
+        opacity: 1
+    }
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(.92)
+    }
+    to {
+        opacity: 1;
+        transform: scale(1)
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(400px)
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0)
+    }
+}
+
+
+/* Style pour l'input du titre ET le textarea dans la modale */
+
+.modal input[type="text"],
+.modal textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid var(--dot);
+    /* Utilisation des variables pour s'adapter au mode sombre */
+    background: var(--bg);
+    color: var(--fg);
+    outline: none;
+    transition: border .15s;
+}
+
+
+/* Optionnel : Ajuster la couleur du placeholder pour qu'il soit lisible */
+
+.modal input::placeholder,
+.modal textarea::placeholder {
+    color: var(--muted);
+    opacity: 0.7;
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: none;
+    /* Changé de flex à none pour que le JS puisse l'ouvrir */
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    backdrop-filter: blur(2px);
+}
+
+
+/* On utilise .postit-confirm pour correspondre à ton HTML */
+
+.postit-confirm {
+    background: #fef68a;
+    /* Toujours jaune, même en mode sombre pour le style */
+    width: 300px;
+    padding: 30px;
+    box-shadow: 12px 12px 0px rgba(0, 0, 0, 0.2);
+    transform: rotate(-2deg);
+    text-align: center;
+    border-bottom-right-radius: 60px 5px;
+    position: relative;
+}
+
+.postit-confirm h3 {
+    font-family: 'Caveat', cursive;
+    font-size: 24px;
+    color: #1e2433;
+    margin-bottom: 10px;
+}
+
+.postit-confirm p {
+    font-size: 14px;
+    color: #444;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+.postit-buttons {
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+}
+
+
+/* Style des boutons style "manuscrit/dessiné" */
+
+.btn-postit {
+    background: transparent;
+    border: 2px solid #333;
+    font-family: 'Caveat', cursive;
+    font-size: 18px;
+    font-weight: 600;
+    padding: 5px 15px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.btn-postit:hover {
+    transform: scale(1.1);
+}
+
+.btn-confirm {
+    color: #e05252;
+    border-color: #e05252;
+}
+
+.btn-cancel {
+    color: #333;
+}
+
+@media (max-width: 768px) {
+    .brand {
+        top: 14px;
+        left: 14px;
+    }
+    .menu-container {
+        top: 14px;
+        right: 14px;
+        gap: 8px;
+    }
+    .menu-dropdown {
+        width: 170px;
+    }
+    .note {
+        width: 180px;
+        padding: 12px;
+    }
+    .note-text {
+        font-size: 16px;
+    }
+    .hint {
+        bottom: 14px;
+        font-size: 10px;
+        letter-spacing: 1px;
+        text-align: center;
+        padding: 0 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        overflow: auto;
+    }
+    .brand p {
+        display: none;
+    }
+    .menu-trigger,
+    .mode-toggle-standalone {
+        width: 36px;
+        height: 36px;
+    }
+    .menu-dropdown {
+        right: -6px;
+        width: 160px;
+    }
+    .note {
+        width: 160px;
+        padding: 10px;
+    }
+    .note-text {
+        font-size: 15px;
+        min-height: 38px;
+        margin-bottom: 10px;
+    }
+    .modal {
+        width: min(92vw, 280px);
+    }
+    .hint {
+        display: none;
+    }
+}

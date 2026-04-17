@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Profil - Social Post-it</title>
+    <link rel="stylesheet" href="/public/css/settings.css" type="text/css" media="screen">
+</head>
+<body>
+
+    <div class="header">
+        <a href="/">← Retour au tableau</a>
+        <div class="header-center">Profil</div>
+        <div class="header-right">Postits</div>
+    </div>
+
+    <div class="page-title">
+        <h1>Mon Profil</h1>
+        <p>Gérez vos informations personnelles</p>
+    </div>
+
+    <div class="card">
+        <div class="tab-bar"><div class="tab">Profil</div></div>
+        <div class="card-body">
+
+            <div class="section-title">Statistiques personnelles</div>
+            <div class="stat-line" id="postit-count">• Chargement...</div>
+
+            <div class="field">
+                <div class="field-label">Nom d'utilisateur</div>
+                <div class="field-row">
+                    <span class="field-value" id="uname">Chargement...</span>
+                    <button class="btn-mod" data-action="username">Modifier</button>
+                </div>
+            </div>
+
+            <div class="field">
+                <div class="field-label">Mot de passe</div>
+                <div class="field-row">
+                    <span class="field-value">••••••••</span>
+                    <button class="btn-mod" data-action="password">Modifier</button>
+                </div>
+            </div>
+
+            <div class="field">
+                <div class="field-label">Adresse Email</div>
+                <div class="field-row">
+                    <span class="field-value" id="email">Chargement...</span>
+                    <button class="btn-mod" data-action="email">Modifier</button>
+                </div>
+            </div>
+
+            <hr class="sep">
+            <div class="danger-head">⚠️ Zone Rouge (Danger Zone)</div>
+            <button class="btn-delete" data-action="delete">Supprimer mon compte définitivement</button>
+            <p class="danger-note">Cette action est irréversible et supprimera toutes vos données personnelles (RGPD).</p>
+        </div>
+    </div>
+
+    <div class="perms-card">
+        <h3 id="role-title">🔑 Permissions du rôle</h3>
+        <div id="role-details">
+            <p>• Créer et modifier ses propres Post-its</p>
+            <p>• Modifier son profil et ses préférences</p>
+            <p>• Accès en lecture au tableau partagé</p>
+        </div>
+    </div>
+
+    <div class="overlay" id="ov">
+      <div class="modal">
+        <h3 id="mt"></h3>
+        <p id="md"></p>
+        <div id="modal-fields">
+          <input id="mi" autocomplete="off">
+          </div>
+        <div class="modal-btns">
+          <button class="mc" id="cancelModal">Annuler</button>
+          <button class="ms" id="mb">Enregistrer</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="/public/js/settings.js"></script>
+</body>
+</html>

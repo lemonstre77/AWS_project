@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription - Post-it</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/public/css/inscription.css" type="text/css" media="screen" />
+</head>
+
+<body>
+    <div class="overlay"></div>
+
+    <div class="float-note fn1"></div>
+    <div class="float-note fn2"></div>
+    <div class="float-note fn3"></div>
+    <div class="float-note fn4"></div>
+    <div class="float-note fn5"></div>
+    <div class="float-note fn6"></div>
+
+    <div class="inscription-wrapper">
+        <div class="pin">
+            <div class="pin-head"></div>
+            <div class="pin-shaft"></div>
+        </div>
+        <form class="form-inscription" id="insForm" novalidate>
+            <h1>Libérez votre esprit</h1>
+            <div class="champ">
+                <label for="name">Nom</label>
+                <input type="text" id="nom" name="nom" placeholder="lemonstre" required>
+                <div class="msg-err" id="errNom">Entrez votre nom svp !</div>
+            </div>
+            <div class="champ">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="exemple@exemple.com" required>
+                <div class="msg-err" id="emailErr">Entrez un email valid svp</div>
+            </div>
+            <div class="champ">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                    <label for="password">Mot de passe</label>
+                    <button type="button" id="togglePassword" aria-label="Afficher le mot de passe" style="border:none;background:transparent;cursor:pointer;font-size:18px;line-height:1;">👁️</button>
+                </div>
+                <input type="password" id="mdp" name="mdp" placeholder="••••••••" required>
+                <div class="msg-err" id="mdpErr">Min. 12 car. (Maj, Min, Chiffre, Symbole)</div>
+            </div>
+            <div class="champ">
+                <label for="confirm">Confirmez le mot de passe</label>
+                <input type="password" id="confirm" placeholder="••••••••" required>
+                <div class="msg-err" id="confErr">le mot de passe ne correspend pas !</div>
+            </div>
+            <label class="terms">
+            <input type="checkbox" id="accepte">
+            <span class="staple"></span>
+            <span class="term-text">J'accepte les <a href="/termes">termes &amp; conditions</a></span>
+        </label>
+            <div class="msg-err" id="accepteErr" style="margin-top:-16px;margin-bottom:12px">
+                Vous devez accepter pour continuer !
+            </div>
+            <button type="submit" class="btn" id="submitBtn">Créer un compte</button>
+            <p class="footer">
+                Déjà un compte chez nous ? <a href="/login">Connexion</a><br> Continuer en tant que <a href='/'>Invité</a> ?
+            </p>
+        </form>
+    </div>
+    <div id="customPopup" class="postit-overlay">
+        <div class="postit-content">
+            <div class="pin">
+                <div class="pin-head"></div>
+                <div class="pin-shaft"></div>
+            </div>
+
+            <h2 id="popupTitle">Encore une note ?</h2>
+            <p id="popupMessage"></p>
+
+            <button id="closePopup" class="btn-postit-ok">D'accord</button>
+        </div>
+    </div>
+    <script src="/public/js/inscription.js"></script>
+</body>
+
+</html>

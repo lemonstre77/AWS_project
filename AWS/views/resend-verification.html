@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Renvoyer vérification - Post-it</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/public/css/connexion.css" type="text/css" media="screen">
+</head>
+
+<body>
+    <div class="overlay"></div>
+    <div class="connexion-wrapper">
+        <div class="push-pin">
+            <div class="head"></div>
+            <div class="needle"></div>
+        </div>
+
+        <form class="form-connexion" id="resendVerificationForm" novalidate>
+            <div class="en-tete"></div>
+            <h1>Renvoyer vérification</h1>
+
+            <div class="champ">
+                <label for="identifier">Email ou nom d'utilisateur</label>
+                <input type="text" id="identifier" name="identifier" placeholder="exemple@domaine.com" required>
+            </div>
+
+            <button type="submit" class="btn-connexion" id="submitResendBtn">
+                <span class="cnt-btn">
+                    <span id="submitResendText">Renvoyer</span>
+                    <div class="spinner" id="submitResendSpinner" style="display: none;"></div>
+                </span>
+            </button>
+
+            <p class="footer">
+                <a href="/login">Retour connexion</a>
+            </p>
+        </form>
+    </div>
+
+    <div id="customPopup" class="postit-overlay">
+        <div class="postit-content">
+            <div class="pin">
+                <div class="pin-head"></div>
+                <div class="pin-shaft"></div>
+            </div>
+            <h2 id="popupTitle">Vérification email</h2>
+            <p id="popupMessage"></p>
+            <button id="closePopup" class="btn-postit-ok">D'accord</button>
+        </div>
+    </div>
+
+    <script src="/public/js/resend-verification.js"></script>
+</body>
+
+</html>

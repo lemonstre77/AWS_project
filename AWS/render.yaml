@@ -1,0 +1,56 @@
+services:
+  - type: web
+    name: postit-app
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "20"
+      - key: TRUST_PROXY
+        value: "true"
+      - key: USE_HTTPS
+        value: "false"
+      - key: DATABASE_URL
+        sync: false
+      - key: ATLAS_AUTO_ALLOW_IP
+        value: "true"
+      - key: ATLAS_PUBLIC_KEY
+        sync: false
+      - key: ATLAS_PRIVATE_KEY
+        sync: false
+      - key: ATLAS_PROJECT_ID
+        sync: false
+      - key: ATLAS_IP_COMMENT
+        value: "Render auto allow ip"
+      - key: SESSION_SECRET
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        sync: false
+      - key: SMTP_SECURE
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_CONNECTION_TIMEOUT_MS
+        value: "5000"
+      - key: SMTP_GREETING_TIMEOUT_MS
+        value: "5000"
+      - key: SMTP_SOCKET_TIMEOUT_MS
+        value: "10000"
+      - key: SMTP_MAX_CONNECTIONS
+        value: "3"
+      - key: SMTP_MAX_MESSAGES
+        value: "100"
+      - key: MAIL_FROM
+        sync: false
+      - key: APP_BASE_URL
+        sync: false

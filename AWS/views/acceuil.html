@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Post-it</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/public/css/acceuil.css" type="text/css" media="screen" />
+</head>
+
+<body>
+    <div id="logoutModal" class="modal-overlay">
+        <div class="postit-confirm">
+            <h3>Déconnexion ?</h3>
+            <p>Voulez-vous vraiment nous quitter et fermer votre session ?</p>
+            <div class="postit-buttons">
+                <button id="confirmLogout" class="btn-postit btn-confirm">OUI</button>
+                <button id="cancelLogout" class="btn-postit btn-cancel">NON</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="menu-container">
+        <div id="darkModeToggle" class="mode-toggle-standalone">
+            <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="5"></circle>
+                <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+            </svg>
+            <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+        </div>
+
+        <button class="menu-trigger" id="menuTrigger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="menu-dropdown" id="menuDropdown">
+            <div id="menuUserInfo">
+                <div class="menu-header">
+                    Bonjour, <strong id="userNameDisplay"></strong>
+                </div>
+                <div class="menu-item-container">
+                    <button class="menu-item settings-link">
+                        Paramètres
+                    </button>
+
+                    <div class="side-submenu">
+                        <a href="/settings" class="submenu-item">Profil</a>
+                        <a href="/admin" class="submenu-item" id="adminLink">Admin</a>
+                    </div>
+                </div>
+            </div>
+            <button class="menu-item" id="authBtn"></button>
+        </div>
+    </div>
+
+    <div id="canvas">
+        <div class="brand">
+            <h1>Social Post-it</h1>
+            <p>Libérez votre esprit</p>
+        </div>
+        <div class="hint">Double-clic pour ajouter une note</div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/public/js/acceuil.js"></script>
+</body>
+
+</html>

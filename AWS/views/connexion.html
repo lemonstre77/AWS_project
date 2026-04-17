@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - Post-it</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/public/css/connexion.css" type="text/css" media="screen">
+</head>
+
+<body>
+
+    <div class="overlay"></div>
+
+    <div class="floating-note note-pink-1"></div>
+    <div class="floating-note note-green-1"></div>
+    <div class="floating-note note-orange"></div>
+    <div class="floating-note note-pink-2"></div>
+    <div class="floating-note note-yellow"></div>
+    <div class="floating-note note-green-2"></div>
+
+    <div class="connexion-wrapper">
+
+        <div class="push-pin">
+            <div class="head"></div>
+            <div class="needle"></div>
+        </div>
+
+        <form class="form-connexion" id="formConn" novalidate>
+            <div class="en-tete"></div>
+            <h1>Encore une note ?</h1>
+
+            <div class="champ">
+                <label for="name">Nom</label>
+                <input type="text" id="nom" name="nom" placeholder="Lemonstre77?" required>
+            </div>
+
+            <div class="champ">
+                <div class="password-label-row">
+                    <label for="mdp">Mot de passe</label>
+                    <button type="button" id="togglePasswordLogin" class="toggle-password-btn" aria-label="Afficher le mot de passe">👁️</button>
+                </div>
+                <input type="password" id="mdp" name="mdp" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="btn-connexion" id="btnConn">
+                <span class="cnt-btn">
+                    <span id="btnText">
+                        Login
+                    </span>
+                    <div class="spinner" id="spinner" style="display: none;"></div>
+                </span>
+            </button>
+
+            <p class="footer">
+                Pas de compte ? <a href='/signup'>Créer mon compte</a> <br>
+                <a href='/forgot-password'>Mot de passe oublié ?</a> · <a href='/resend-verification'>Renvoyer la vérification</a> <br> Continuer en tant que <a href='/'>Invité</a> ?
+            </p>
+        </form>
+    </div>
+
+    <div id="customPopup" class="postit-overlay">
+        <div class="postit-content">
+            <div class="pin">
+                <div class="pin-head"></div>
+                <div class="pin-shaft"></div>
+            </div>
+            <h2 id="popupTitle">Note de connexion</h2>
+            <p id="popupMessage"></p>
+            <button id="closePopup" class="btn-postit-ok">D'accord</button>
+        </div>
+    </div>
+
+    <script src="/public/js/connexion.js"></script>
+
+</body>
+
+</html>
